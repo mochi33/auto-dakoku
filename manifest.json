@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "jobcan-dakoku",
+  "version": "1.0.0",
+  "description": "指定した時刻にページを開いて自動クリックを実行します",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://ssl.jobcan.jp/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "jobcan-dakoku"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ssl.jobcan.jp/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

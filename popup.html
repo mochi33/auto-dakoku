@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ジョブカン簡単打刻</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      font-size: 16px;
+      margin-top: 0;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    input[type="time"],
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .status.success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .status.info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+    .cancel-btn {
+      background-color: #f44336;
+      margin-top: 10px;
+    }
+    .cancel-btn:hover {
+      background-color: #da190b;
+    }
+    .toggle-settings {
+      background: none;
+      border: none;
+      color: #2196F3;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 5px 0;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .toggle-settings:hover {
+      background: none;
+      color: #1976D2;
+    }
+    .login-settings {
+      display: none;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+    }
+    .login-settings.show {
+      display: block;
+    }
+    .settings-header {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h2>ジョブカン簡単打刻</h2>
+
+  <button class="toggle-settings" id="toggle-login-btn">▶ ログイン設定</button>
+
+  <div class="login-settings" id="login-settings">
+    <div class="settings-header">ログイン情報</div>
+
+    <div class="input-group">
+      <label for="client-id">クライアントID:</label>
+      <input type="text" id="client-id" placeholder="クライアントID">
+    </div>
+
+    <div class="input-group">
+      <label for="email">メールアドレス:</label>
+      <input type="text" id="email" placeholder="メールアドレス">
+    </div>
+
+    <div class="input-group">
+      <label for="password">パスワード:</label>
+      <input type="password" id="password" placeholder="パスワード">
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label for="scheduled-time">実行時刻:</label>
+    <input type="time" id="scheduled-time" required>
+  </div>
+
+  <button id="execute-btn">実行</button>
+  <button id="cancel-btn" class="cancel-btn" style="display: none;">キャンセル</button>
+
+  <div id="status" class="status" style="display: none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
